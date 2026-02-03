@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Submission received</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="hero compact">
+        <div class="hero-content">
+          <p class="eyebrow">Submission received</p>
+          <h1>Thanks. We'll start underwriting.</h1>
+          <p class="lead">Typical turnaround: 3-5 business days for first pass.</p>
+          <div class="hero-actions">
+            <a class="button primary" href="/">Start another intake</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="section">
+        <div class="section-title">Intake summary</div>
+        <div class="summary">
+          <div><span>Location</span>{{ data.location_line }}</div>
+          {% if data.utility_territory %}
+          <div><span>Utility territory</span>{{ data.utility_territory }}</div>
+          {% endif %}
+          {% if data.company_name %}
+          <div><span>Company</span>{{ data.company_name }}</div>
+          {% endif %}
+          {% if data.contact_name %}
+          <div><span>Contact</span>{{ data.contact_name }}</div>
+          {% endif %}
+          {% if data.email %}
+          <div><span>Email</span>{{ data.email }}</div>
+          {% endif %}
+          {% if data.phone %}
+          <div><span>Phone</span>{{ data.phone }}</div>
+          {% endif %}
+          <div><span>Bill file</span>{{ data.bill_filename or "Not provided" }}</div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-title">Interval profile</div>
+        {% if interval_summary %}
+        <p class="section-lead">
+          Built from {{ interval_summary.rows }} interval rows ({{ interval_summary.interval_minutes }}-minute intervals).
+        </p>
+        <div class="grid-3">
+          <div class="panel">
+            <h3>Peak hour</h3>
+            <p>{{ interval_summary.peak_hour }}:00</p>
+            <div class="kpi">{{ interval_summary.peak_kw }} kW</div>
+          </div>
+          <div class="panel">
+            <h3>Winter peak</h3>
+            <p>{{ interval_summary.season_peaks['Winter'].hour }}:00</p>
+            <div class="kpi">{{ interval_summary.season_peaks['Winter'].kw }} kW</div>
+          </div>
+          <div class="panel">
+            <h3>Summer peak</h3>
+            <p>{{ interval_summary.season_peaks['Summer'].hour }}:00</p>
+            <div class="kpi">{{ interval_summary.season_peaks['Summer'].kw }} kW</div>
+          </div>
+        </div>
+        <div class="chart-card">
+          <canvas id="seasonChart"></canvas>
+        </div>
+        {% else %}
+        <div class="panel light">
+          <p>Upload interval CSV data to compute hourly and seasonal curves.</p>
+        </div>
+        {% endif %}
+        {% if interval_notes %}
+        <div class="note">
+          {% for note in interval_notes %}
+          <div>{{ note }}</div>
+          {% endfor %}
+        </div>
+        {% endif %}
+      </section>
+
+      <section class="section">
+        <div class="section-title">Utility + Incentives</div>
+        {% if utility_match %}
+        <div class="panel light">
+          <h3>Utility match</h3>
+          <p>{{ utility_match.name }} - {{ utility_match.state }} ({{ utility_match.market }})</p>
+          <div class="meta">Territory: {{ utility_match.territory }}</div>
+        </div>
+        {% else %}
+        <div class="panel light">
+          <p>No exact utility match yet. We'll confirm territory and rate class during underwriting.</p>
+        </div>
+        {% endif %}
+
+        <div class="grid-2">
+          {% for program in programs %}
+          <div class="panel">
+            <h3>{{ program.name }}</h3>
+            <p>{{ program.benefit }}</p>
+            {% if program.eligibility %}
+            <p class="small">Eligibility: {{ program.eligibility }}</p>
+            {% endif %}
+            <div class="meta">
+              Type: {{ program.type }} · Category: {{ program.category }} · Source: {{ program.source or "Curated" }}
+              {% if program.status %} · Status: {{ program.status }}{% endif %}
+            </div>
+            {% if program.url %}
+            <a class="link" href="{{ program.url }}" target="_blank" rel="noopener">Program link</a>
+            {% endif %}
+          </div>
+          {% endfor %}
+        </div>
+
+        <div class="panel light">
+          <h3>Value stack checklist</h3>
+          <ul class="panel-list">
+            {% for benefit in benefits %}
+            <li>{{ benefit }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+
+        {% if incentive_notes %}
+        <div class="note">
+          {% for note in incentive_notes %}
+          <div>{{ note }}</div>
+          {% endfor %}
+        </div>
+        {% endif %}
+      </section>
+
+      <footer class="footer">
+        <div>Origination OS - US C&I Energy Storage</div>
+        <div>Next: confirm utility rate class and demand profile.</div>
+      </footer>
+    </div>
+
+    {% if interval_curve %}
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+      const curve = {{ interval_curve | tojson }};
+      const ctx = document.getElementById("seasonChart");
+      if (ctx && curve) {
+        const datasets = [
+          {
+            label: "Overall",
+            data: curve.overall,
+            borderColor: "#f97316",
+            backgroundColor: "rgba(249, 115, 22, 0.15)",
+            borderWidth: 3,
+            tension: 0.3,
+          },
+        ];
+        const colors = {
+          Winter: "#0f172a",
+          Spring: "#38bdf8",
+          Summer: "#f97316",
+          Fall: "#fb7185",
+        };
+        Object.entries(curve.by_season).forEach(([season, values]) => {
+          datasets.push({
+            label: season,
+            data: values,
+            borderColor: colors[season] || "#64748b",
+            borderWidth: 2,
+            tension: 0.3,
+          });
+        });
+
+        new Chart(ctx, {
+          type: "line",
+          data: {
+            labels: curve.labels,
+            datasets,
+          },
+          options: {
+            responsive: true,
+            plugins: {
+              legend: {
+                position: "bottom",
+              },
+            },
+            scales: {
+              y: {
+                title: {
+                  display: true,
+                  text: `Average ${curve.unit}`,
+                },
+              },
+              x: {
+                title: {
+                  display: true,
+                  text: "Hour of day",
+                },
+              },
+            },
+          },
+        });
+      }
+    </script>
+    {% endif %}
+  </body>
+</html>

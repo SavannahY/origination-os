@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Origination OS - C&I Energy Storage</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="hero">
+        <div class="hero-content">
+          <p class="eyebrow">US C&I Energy Storage Origination</p>
+          <h1>Origination OS for storage developers, brokers, and owners.</h1>
+          <p class="lead">
+            Capture electricity bills, interval data, and utility territory in one place. Underwrite faster for
+            large commercial buildings and multi-state portfolios.
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="#intake">Start an intake</a>
+            <a class="button ghost" href="#model">How we work</a>
+          </div>
+        </div>
+        <div class="hero-card">
+          <div class="card-title">Why Origination OS</div>
+          <ul class="card-list">
+            <li>One-year to 18-month project cycles, tracked from intake to close</li>
+            <li>Utility-territory coverage for multi-state portfolios</li>
+            <li>Hourly curves + seasonal shaping for peak strategy</li>
+          </ul>
+        </div>
+      </header>
+
+      <section id="model" class="section">
+        <div class="section-title">Origination Model</div>
+        <div class="grid-2">
+          <div class="panel">
+            <h3>Passive Underwriting (Andy finds us)</h3>
+            <p>
+              Andy reaches out with a site or portfolio. We underwrite, package, and move to financing.
+              Monthly fee + close success fee. Long-term operating equity optional.
+            </p>
+            <ul class="panel-list">
+              <li>Subscription or filing support</li>
+              <li>Receivables ready from day one</li>
+              <li>Best for building owners and existing leads</li>
+            </ul>
+          </div>
+          <div class="panel">
+            <h3>Active Sourcing (we go find projects)</h3>
+            <p>
+              We identify C&I projects, secure land where required, and represent the customer through origination.
+              Retainer + land search cost recovery.
+            </p>
+            <ul class="panel-list">
+              <li>Focus on large commercial buildings</li>
+              <li>Utility territory-by-territory rollout</li>
+              <li>Ideal for new market entry (e.g., Oklahoma Tribe partnerships)</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="market" class="section accent">
+        <div class="section-title">Market Sizing</div>
+        <div class="grid-2">
+          <div class="panel light">
+            <h3>Short-Term (Bottom-Up)</h3>
+            <p>Build territory-specific lists by utility + building type and convert with underwriting.</p>
+            <div class="kpi">Target: 100 Andy customers</div>
+          </div>
+          <div class="panel light">
+            <h3>Long-Term (Top-Down)</h3>
+            <p>Estimate total US C&I building count, then segment by demand, kWh, and incentive coverage.</p>
+            <div class="kpi">C&I market sizing in progress</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="value" class="section">
+        <div class="section-title">Storage Value Stack</div>
+        <p class="section-lead">Revenue and savings streams we model by market and utility.</p>
+        <div class="chip-grid">
+          {% for benefit in benefits %}
+          <span class="chip">{{ benefit }}</span>
+          {% endfor %}
+        </div>
+      </section>
+
+      <section id="pricing" class="section">
+        <div class="section-title">Commercial Terms</div>
+        <div class="grid-3">
+          <div class="panel">
+            <h3>Passive</h3>
+            <p>Monthly fee + single finance-close payment. Optional operating equity over time.</p>
+          </div>
+          <div class="panel">
+            <h3>Active</h3>
+            <p>Retainer + land sourcing costs. We handle origination end-to-end.</p>
+          </div>
+          <div class="panel">
+            <h3>Timeline</h3>
+            <p>Typical project cycle: 12-18 months from intake to financial close.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="customers" class="section">
+        <div class="section-title">Sample Customers</div>
+        <div class="grid-4">
+          {% for customer in sample_customers %}
+          <div class="panel">
+            <h3>{{ customer.name }}</h3>
+            <p>{{ customer.type }}</p>
+            <div class="meta">{{ customer.territory }}</div>
+            <div class="kpi">{{ customer.load }}</div>
+          </div>
+          {% endfor %}
+        </div>
+      </section>
+
+      <section id="intake" class="section">
+        <div class="section-title">C&I Intake</div>
+        <p class="section-lead">
+          Provide a location and upload the electricity bill. Everything else is optional.
+        </p>
+        <form class="form" action="/submit" method="post" enctype="multipart/form-data">
+          <div class="form-grid">
+            <label class="full">
+              Location (one line)
+              <input name="location_line" type="text" placeholder="City, State or full address" required />
+            </label>
+            <label class="full">
+              Electricity bill (PDF, image, or CSV)
+              <input name="bill_file" type="file" accept="application/pdf,image/*,text/csv" required />
+            </label>
+            <div class="form-note full">Optional details (improves underwriting speed)</div>
+            <label>
+              Utility territory (optional)
+              <input name="utility_territory" type="text" list="utility-list" />
+              <datalist id="utility-list">
+                {% for name in utility_names %}
+                <option value="{{ name }}"></option>
+                {% endfor %}
+              </datalist>
+            </label>
+            <label>
+              Company name (optional)
+              <input name="company_name" type="text" />
+            </label>
+            <label>
+              Contact name (optional)
+              <input name="contact_name" type="text" />
+            </label>
+            <label>
+              Email (optional)
+              <input name="email" type="email" />
+            </label>
+            <label>
+              Phone (optional)
+              <input name="phone" type="tel" />
+            </label>
+            <label class="full">
+              Interval data CSV (optional)
+              <input name="interval_file" type="file" accept="text/csv" />
+              <span class="hint">CSV needs a timestamp and kWh or kW column. Example headers: timestamp,kWh</span>
+            </label>
+          </div>
+          <button class="button primary" type="submit">Submit for underwriting</button>
+        </form>
+      </section>
+
+      <footer class="footer">
+        <div>Origination OS - US C&I Energy Storage</div>
+        <div>Contact: origination@andy.energy</div>
+      </footer>
+    </div>
+  </body>
+</html>
