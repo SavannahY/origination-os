@@ -151,13 +151,17 @@ def filter_curated_programs(
     for program in PROGRAMS:
         program_utility = program.get("utility")
         if program_utility:
-            if not utility_name:
-                continue
-            if isinstance(program_utility, (list, tuple, set)):
-                if utility_name not in program_utility:
+            if utility_name:
+                if isinstance(program_utility, (list, tuple, set)):
+                    if utility_name not in program_utility:
+                        continue
+                elif utility_name != program_utility:
                     continue
-            elif utility_name != program_utility:
-                continue
+            else:
+                program_state = program.get("state")
+                if not state_code or (program_state and program_state != state_code):
+                    continue
+                program = {**program, "utility_note": "Utility territory not specified; showing state programs."}
         program_market = program.get("market")
         if program_market:
             if market and program_market not in ("ANY", market):

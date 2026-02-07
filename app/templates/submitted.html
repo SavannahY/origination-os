@@ -3,125 +3,208 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Submission received</title>
+    <title>GoldenGrid Origination Output</title>
     <link rel="stylesheet" href="/static/style.css" />
   </head>
   <body>
+    {% set has_interval = interval_summary is not none %}
+    {% set incentive_count = programs | length %}
+    {% set suggested_kw = screening.suggested_kw %}
+    {% set suggested_mwh = screening.suggested_mwh %}
+
     <div class="page">
-      <header class="hero compact">
-        <div class="hero-content">
-          <p class="eyebrow">Submission received</p>
-          <h1>Thanks. We'll start underwriting.</h1>
-          <p class="lead">Typical turnaround: 3-5 business days for first pass.</p>
+      <header class="hero compact reveal">
+        <div>
+          <p class="eyebrow">Origination Output</p>
+          <h1>Underwriting package generated</h1>
+          <p class="lead">Case code: <strong>{{ screening.case_code }}</strong></p>
           <div class="hero-actions">
-            <a class="button primary" href="/">Start another intake</a>
+            <a class="button primary" href="/">Open New Case</a>
           </div>
         </div>
       </header>
 
-      <section class="section">
-        <div class="section-title">Intake summary</div>
-        <div class="summary">
-          <div><span>Location</span>{{ data.location_line }}</div>
+      <section class="section reveal">
+        <div class="section-head">
+          <p class="eyebrow">Executive Summary</p>
+          <h2>Decision snapshot</h2>
+        </div>
+        <div class="grid grid-4">
+          <article class="card metric">
+            <h3>{% if has_interval %}Proceed{% else %}Pending Data{% endif %}</h3>
+            <p>Origination status</p>
+          </article>
+          <article class="card metric">
+            <h3>{% if has_interval %}{{ suggested_kw }} kW{% else %}N/A{% endif %}</h3>
+            <p>Indicative power sizing</p>
+          </article>
+          <article class="card metric">
+            <h3>{% if has_interval %}{{ suggested_mwh }} MWh{% else %}N/A{% endif %}</h3>
+            <p>Indicative energy sizing (2h)</p>
+          </article>
+          <article class="card metric">
+            <h3>{{ incentive_count }}</h3>
+            <p>Qualified programs</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section reveal">
+        <div class="section-head">
+          <p class="eyebrow">Financial Model</p>
+          <h2>Automated Excel output</h2>
+        </div>
+        <div class="grid grid-2">
+          <article class="card">
+            <h3>Workbook export</h3>
+            <p>Generated from your case inputs and battery assumptions using the CA Cold Storage model template.</p>
+            <div class="hero-actions">
+              {% if workbook_filename %}
+              <a class="button primary" href="/download/{{ workbook_filename }}">Download Excel Model</a>
+              {% endif %}
+            </div>
+            {% if workbook_note %}
+            <div class="note">{{ workbook_note }}</div>
+            {% endif %}
+          </article>
+          <article class="card metric">
+            <h3>
+              {% if screening.monthly_savings %}
+              ${{ "{:,.0f}".format(screening.monthly_savings.annual_total) }}
+              {% else %}
+              N/A
+              {% endif %}
+            </h3>
+            <p>Estimated annual bill savings (demand + energy shift)</p>
+          </article>
+        </div>
+        {% if screening.monthly_savings %}
+        <div class="chart-grid">
+          <article class="card">
+            <h3>Monthly peak demand (before vs after battery)</h3>
+            <div class="chart-wrap compact">
+              <canvas id="monthlyPeakChart"></canvas>
+            </div>
+          </article>
+          <article class="card">
+            <h3>Monthly bill savings projection</h3>
+            <div class="chart-wrap compact">
+              <canvas id="monthlySavingsChart"></canvas>
+            </div>
+          </article>
+        </div>
+        {% endif %}
+      </section>
+
+      <section class="section reveal">
+        <div class="section-head">
+          <p class="eyebrow">Screening Package</p>
+          <h2>Graph output</h2>
+        </div>
+        <div class="chart-grid">
+          <article class="card">
+            <h3>Decision factors</h3>
+            <div class="chart-wrap compact">
+              <canvas id="decisionChart"></canvas>
+            </div>
+          </article>
+          <article class="card">
+            <h3>Hourly and seasonal load profile (before vs after battery)</h3>
+            {% if has_interval %}
+            <div class="chart-wrap compact">
+              <canvas id="hourlyBeforeAfterChart"></canvas>
+            </div>
+            <div class="chart-wrap compact">
+              <canvas id="seasonalBeforeAfterChart"></canvas>
+            </div>
+            {% else %}
+            <p class="meta">Upload interval CSV to render hourly and seasonal curves.</p>
+            {% endif %}
+          </article>
+          <article class="card">
+            <h3>Qualified incentive programs</h3>
+            <div class="chart-wrap compact">
+              <canvas id="incentiveChart"></canvas>
+            </div>
+          </article>
+          <article class="card">
+            <h3>Next-action diligence checklist</h3>
+            <div class="chart-wrap compact">
+              <canvas id="diligenceChart"></canvas>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section reveal">
+        <div class="section-head">
+          <p class="eyebrow">Territory and Programs</p>
+          <h2>Utility map and program list</h2>
+        </div>
+        <div class="chart-grid">
+          <article class="card">
+            <h3>US utility territory map</h3>
+            <p class="section-note">Click any state to load full incentive records for that state.</p>
+            <div class="map-wrap">
+              <svg id="usTerritoryMapSingle" viewBox="0 0 960 600" role="img" aria-label="US utility territory map"></svg>
+            </div>
+            <div class="map-legend">
+              <span><i class="swatch active"></i>Selected state</span>
+              <span><i class="swatch covered"></i>Mapped utility territory</span>
+              <span><i class="swatch base"></i>Not mapped</span>
+            </div>
+          </article>
+          <article class="card">
+            <h3 id="territoryStateTitle">Territory detail</h3>
+            <ul id="territoryUtilityList" class="list"></ul>
+            <h3 class="subhead">State incentive records</h3>
+            <ul class="list link-list" id="qualifiedList"></ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="section reveal">
+        <div class="section-head">
+          <p class="eyebrow">Intake</p>
+          <h2>Submitted site data</h2>
+        </div>
+        <div class="summary-grid">
+          <div class="summary-item"><span>Location</span>{{ data.location_line }}</div>
           {% if data.utility_territory %}
-          <div><span>Utility territory</span>{{ data.utility_territory }}</div>
+          <div class="summary-item"><span>Utility territory</span>{{ data.utility_territory }}</div>
           {% endif %}
           {% if data.company_name %}
-          <div><span>Company</span>{{ data.company_name }}</div>
+          <div class="summary-item"><span>Company</span>{{ data.company_name }}</div>
           {% endif %}
           {% if data.contact_name %}
-          <div><span>Contact</span>{{ data.contact_name }}</div>
+          <div class="summary-item"><span>Contact</span>{{ data.contact_name }}</div>
           {% endif %}
           {% if data.email %}
-          <div><span>Email</span>{{ data.email }}</div>
+          <div class="summary-item"><span>Email</span>{{ data.email }}</div>
           {% endif %}
           {% if data.phone %}
-          <div><span>Phone</span>{{ data.phone }}</div>
+          <div class="summary-item"><span>Phone</span>{{ data.phone }}</div>
           {% endif %}
-          <div><span>Bill file</span>{{ data.bill_filename or "Not provided" }}</div>
+          <div class="summary-item"><span>Uploaded bill</span>{{ data.bill_filename or "Not provided" }}</div>
         </div>
       </section>
 
-      <section class="section">
-        <div class="section-title">Interval profile</div>
-        {% if interval_summary %}
-        <p class="section-lead">
-          Built from {{ interval_summary.rows }} interval rows ({{ interval_summary.interval_minutes }}-minute intervals).
-        </p>
-        <div class="grid-3">
-          <div class="panel">
-            <h3>Peak hour</h3>
-            <p>{{ interval_summary.peak_hour }}:00</p>
-            <div class="kpi">{{ interval_summary.peak_kw }} kW</div>
-          </div>
-          <div class="panel">
-            <h3>Winter peak</h3>
-            <p>{{ interval_summary.season_peaks['Winter'].hour }}:00</p>
-            <div class="kpi">{{ interval_summary.season_peaks['Winter'].kw }} kW</div>
-          </div>
-          <div class="panel">
-            <h3>Summer peak</h3>
-            <p>{{ interval_summary.season_peaks['Summer'].hour }}:00</p>
-            <div class="kpi">{{ interval_summary.season_peaks['Summer'].kw }} kW</div>
-          </div>
+      <section class="section reveal">
+        <div class="section-head">
+          <p class="eyebrow">Program Feed</p>
+          <h2>Live and curated program records</h2>
         </div>
-        <div class="chart-card">
-          <canvas id="seasonChart"></canvas>
-        </div>
-        {% else %}
-        <div class="panel light">
-          <p>Upload interval CSV data to compute hourly and seasonal curves.</p>
-        </div>
-        {% endif %}
-        {% if interval_notes %}
-        <div class="note">
-          {% for note in interval_notes %}
-          <div>{{ note }}</div>
-          {% endfor %}
-        </div>
-        {% endif %}
-      </section>
-
-      <section class="section">
-        <div class="section-title">Utility + Incentives</div>
-        {% if utility_match %}
-        <div class="panel light">
-          <h3>Utility match</h3>
-          <p>{{ utility_match.name }} - {{ utility_match.state }} ({{ utility_match.market }})</p>
-          <div class="meta">Territory: {{ utility_match.territory }}</div>
-        </div>
-        {% else %}
-        <div class="panel light">
-          <p>No exact utility match yet. We'll confirm territory and rate class during underwriting.</p>
-        </div>
-        {% endif %}
-
-        <div class="grid-2">
-          {% for program in programs %}
-          <div class="panel">
+        <div class="grid grid-2">
+          {% for program in programs[:10] %}
+          <article class="card">
             <h3>{{ program.name }}</h3>
             <p>{{ program.benefit }}</p>
-            {% if program.eligibility %}
-            <p class="small">Eligibility: {{ program.eligibility }}</p>
-            {% endif %}
-            <div class="meta">
-              Type: {{ program.type }} · Category: {{ program.category }} · Source: {{ program.source or "Curated" }}
-              {% if program.status %} · Status: {{ program.status }}{% endif %}
-            </div>
+            <p class="meta">Type: {{ program.type }} · Source: {{ program.source or "Curated" }}</p>
             {% if program.url %}
-            <a class="link" href="{{ program.url }}" target="_blank" rel="noopener">Program link</a>
+            <a class="link" href="{{ program.url }}" target="_blank" rel="noopener">Open source link</a>
             {% endif %}
-          </div>
+          </article>
           {% endfor %}
-        </div>
-
-        <div class="panel light">
-          <h3>Value stack checklist</h3>
-          <ul class="panel-list">
-            {% for benefit in benefits %}
-            <li>{{ benefit }}</li>
-            {% endfor %}
-          </ul>
         </div>
 
         {% if incentive_notes %}
@@ -131,51 +214,150 @@
           {% endfor %}
         </div>
         {% endif %}
+
+        {% if interval_notes %}
+        <div class="note">
+          {% for note in interval_notes %}
+          <div>{{ note }}</div>
+          {% endfor %}
+        </div>
+        {% endif %}
       </section>
 
       <footer class="footer">
-        <div>Origination OS - US C&I Energy Storage</div>
-        <div>Next: confirm utility rate class and demand profile.</div>
+        <div>GoldenGrid · AI-native BTM infrastructure</div>
+        <div>Output prepared for origination review</div>
       </footer>
     </div>
 
-    {% if interval_curve %}
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+    <script src="https://cdn.jsdelivr.net/npm/topojson-client@3"></script>
     <script>
-      const curve = {{ interval_curve | tojson }};
-      const ctx = document.getElementById("seasonChart");
-      if (ctx && curve) {
-        const datasets = [
-          {
-            label: "Overall",
-            data: curve.overall,
-            borderColor: "#f97316",
-            backgroundColor: "rgba(249, 115, 22, 0.15)",
-            borderWidth: 3,
-            tension: 0.3,
-          },
-        ];
-        const colors = {
-          Winter: "#0f172a",
-          Spring: "#38bdf8",
-          Summer: "#f97316",
-          Fall: "#fb7185",
-        };
-        Object.entries(curve.by_season).forEach(([season, values]) => {
-          datasets.push({
-            label: season,
-            data: values,
-            borderColor: colors[season] || "#64748b",
-            borderWidth: 2,
-            tension: 0.3,
-          });
-        });
+      const decision = {{ screening.decision_snapshot | tojson }};
+      const incentiveProfile = {{ screening.incentive_profile | tojson }};
+      const diligenceProfile = {{ screening.diligence_profile | tojson }};
+      const batteryImpact = {{ screening.battery_impact | tojson }};
+      const monthlySavings = {{ screening.monthly_savings | tojson }};
+      const selectedState = {{ screening.selected_state | tojson }};
+      const utilityMapData = {{ utility_map_data | tojson }};
+      const stateProgramMap = {{ state_program_map | tojson }};
 
-        new Chart(ctx, {
+      const codeToFips = {
+        AL: "01", AK: "02", AZ: "04", AR: "05", CA: "06", CO: "08", CT: "09", DE: "10", DC: "11",
+        FL: "12", GA: "13", HI: "15", ID: "16", IL: "17", IN: "18", IA: "19", KS: "20", KY: "21",
+        LA: "22", ME: "23", MD: "24", MA: "25", MI: "26", MN: "27", MS: "28", MO: "29", MT: "30",
+        NE: "31", NV: "32", NH: "33", NJ: "34", NM: "35", NY: "36", NC: "37", ND: "38", OH: "39",
+        OK: "40", OR: "41", PA: "42", RI: "44", SC: "45", SD: "46", TN: "47", TX: "48", UT: "49",
+        VT: "50", VA: "51", WA: "53", WV: "54", WI: "55", WY: "56",
+      };
+      const fipsToCode = Object.fromEntries(Object.entries(codeToFips).map(([code, fips]) => [fips, code]));
+
+      const decisionCtx = document.getElementById("decisionChart");
+      if (decisionCtx && decision) {
+        new Chart(decisionCtx, {
+          type: "radar",
+          data: {
+            labels: decision.labels,
+            datasets: [
+              {
+                label: "Score",
+                data: decision.scores,
+                borderColor: "#0d8f8a",
+                backgroundColor: "rgba(13, 143, 138, 0.2)",
+                borderWidth: 2,
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            plugins: { legend: { display: false } },
+            scales: {
+              r: {
+                min: 0,
+                max: 100,
+                ticks: { display: false },
+              },
+            },
+          },
+        });
+      }
+
+      const incentiveCtx = document.getElementById("incentiveChart");
+      if (incentiveCtx && incentiveProfile) {
+        new Chart(incentiveCtx, {
+          type: "bar",
+          data: {
+            labels: incentiveProfile.labels,
+            datasets: [
+              {
+                label: "Program fit score",
+                data: incentiveProfile.scores,
+                backgroundColor: ["#0d8f8a", "#2dd4bf", "#f59e0b", "#8b5cf6"],
+                borderRadius: 6,
+              },
+            ],
+          },
+          options: {
+            indexAxis: "y",
+            responsive: true,
+            plugins: { legend: { display: false } },
+            scales: {
+              x: { min: 0, max: 100 },
+            },
+          },
+        });
+      }
+
+      const diligenceCtx = document.getElementById("diligenceChart");
+      if (diligenceCtx && diligenceProfile) {
+        new Chart(diligenceCtx, {
+          type: "bar",
+          data: {
+            labels: diligenceProfile.labels,
+            datasets: [
+              {
+                label: "Completion %",
+                data: diligenceProfile.progress,
+                backgroundColor: "#0d8f8a",
+                borderRadius: 6,
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            plugins: { legend: { display: false } },
+            scales: {
+              y: { min: 0, max: 100 },
+            },
+          },
+        });
+      }
+
+      const hourlyCtx = document.getElementById("hourlyBeforeAfterChart");
+      if (hourlyCtx && batteryImpact) {
+        new Chart(hourlyCtx, {
           type: "line",
           data: {
-            labels: curve.labels,
-            datasets,
+            labels: batteryImpact.hourly.labels,
+            datasets: [
+              {
+                label: "Before battery",
+                data: batteryImpact.hourly.before,
+                borderColor: "#0b1320",
+                borderDash: [7, 5],
+                borderWidth: 3,
+                tension: 0.32,
+              },
+              {
+                label: "After battery",
+                data: batteryImpact.hourly.after,
+                borderColor: "#0d8f8a",
+                backgroundColor: "rgba(13, 143, 138, 0.12)",
+                borderWidth: 3,
+                tension: 0.32,
+              },
+            ],
           },
           options: {
             responsive: true,
@@ -188,7 +370,7 @@
               y: {
                 title: {
                   display: true,
-                  text: `Average ${curve.unit}`,
+                  text: `Average ${batteryImpact.hourly.unit}`,
                 },
               },
               x: {
@@ -201,7 +383,220 @@
           },
         });
       }
+
+      const seasonalCtx = document.getElementById("seasonalBeforeAfterChart");
+      if (seasonalCtx && batteryImpact) {
+        new Chart(seasonalCtx, {
+          type: "bar",
+          data: {
+            labels: batteryImpact.seasonal.labels,
+            datasets: [
+              {
+                label: "Before battery peak",
+                data: batteryImpact.seasonal.before_peaks,
+                backgroundColor: "rgba(11, 19, 32, 0.35)",
+                borderColor: "#0b1320",
+                borderWidth: 1,
+                borderRadius: 6,
+              },
+              {
+                label: "After battery peak",
+                data: batteryImpact.seasonal.after_peaks,
+                backgroundColor: "rgba(13, 143, 138, 0.55)",
+                borderColor: "#0d8f8a",
+                borderWidth: 1,
+                borderRadius: 6,
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            plugins: { legend: { position: "bottom" } },
+            scales: {
+              y: {
+                title: {
+                  display: true,
+                  text: `Peak ${batteryImpact.seasonal.unit}`,
+                },
+              },
+            },
+          },
+        });
+      }
+
+      const monthlyPeakCtx = document.getElementById("monthlyPeakChart");
+      if (monthlyPeakCtx && monthlySavings) {
+        new Chart(monthlyPeakCtx, {
+          type: "line",
+          data: {
+            labels: monthlySavings.labels,
+            datasets: [
+              {
+                label: "Before battery peak",
+                data: monthlySavings.before_peak,
+                borderColor: "#0b1320",
+                borderDash: [7, 5],
+                borderWidth: 2,
+                tension: 0.25,
+              },
+              {
+                label: "After battery peak",
+                data: monthlySavings.after_peak,
+                borderColor: "#0d8f8a",
+                backgroundColor: "rgba(13, 143, 138, 0.12)",
+                borderWidth: 3,
+                tension: 0.25,
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            plugins: { legend: { position: "bottom" } },
+            scales: {
+              y: {
+                title: {
+                  display: true,
+                  text: `Peak ${monthlySavings.unit}`,
+                },
+              },
+            },
+          },
+        });
+      }
+
+      const monthlySavingsCtx = document.getElementById("monthlySavingsChart");
+      if (monthlySavingsCtx && monthlySavings) {
+        new Chart(monthlySavingsCtx, {
+          type: "bar",
+          data: {
+            labels: monthlySavings.labels,
+            datasets: [
+              {
+                label: "Demand savings ($)",
+                data: monthlySavings.demand_savings,
+                backgroundColor: "rgba(13, 143, 138, 0.75)",
+                borderRadius: 6,
+                stack: "savings",
+              },
+              {
+                label: "Energy shift savings ($)",
+                data: monthlySavings.energy_savings,
+                backgroundColor: "rgba(245, 158, 11, 0.75)",
+                borderRadius: 6,
+                stack: "savings",
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            plugins: { legend: { position: "bottom" } },
+            scales: {
+              y: {
+                title: {
+                  display: true,
+                  text: "Estimated monthly savings ($)",
+                },
+              },
+            },
+          },
+        });
+      }
+
+      function renderTerritoryDetails(stateCode) {
+        const state = utilityMapData[stateCode];
+        const title = document.getElementById("territoryStateTitle");
+        const list = document.getElementById("territoryUtilityList");
+        if (!state) {
+          title.textContent = "Territory detail";
+          list.innerHTML = "<li>No mapped utility territory in this state.</li>";
+          return;
+        }
+        title.textContent = `${state.state_name} utility territory`;
+        list.innerHTML = state.utilities
+          .map((utility) => `<li><strong>${utility.name}</strong> · ${utility.market} · ${utility.territory}</li>`)
+          .join("");
+      }
+
+      function renderStatePrograms(stateCode) {
+        const list = document.getElementById("qualifiedList");
+        const statePrograms = stateProgramMap[stateCode];
+        if (!statePrograms || !statePrograms.programs || !statePrograms.programs.length) {
+          list.innerHTML = "<li>No mapped incentive records for this state.</li>";
+          return;
+        }
+        list.innerHTML = statePrograms.programs
+          .map((program) => {
+            const meta = [program.source, program.market];
+            if (program.utility) meta.push(program.utility);
+            if (program.url) {
+              return `<li><a href="${program.url}" target="_blank" rel="noopener">${program.name}</a><span>${meta.join(" · ")}</span></li>`;
+            }
+            return `<li>${program.name}<span>${meta.join(" · ")}</span></li>`;
+          })
+          .join("");
+      }
+
+      async function renderMap() {
+        const svg = d3.select("#usTerritoryMapSingle");
+        const width = 960;
+        const height = 600;
+
+        const us = await d3.json("https://cdn.jsdelivr.net/npm/us-atlas@3/states-10m.json");
+        const states = topojson.feature(us, us.objects.states);
+        const projection = d3.geoAlbersUsa().fitSize([width, height], states);
+        const path = d3.geoPath(projection);
+
+        const selectedFips = codeToFips[selectedState];
+        const covered = new Set(
+          Object.keys(utilityMapData)
+            .map((code) => codeToFips[code])
+            .filter(Boolean)
+        );
+
+        svg
+          .append("g")
+          .selectAll("path")
+          .data(states.features)
+          .join("path")
+          .attr("class", "us-state")
+          .attr("d", path)
+          .attr("stroke", "#ffffff")
+          .attr("stroke-width", 1.1)
+          .style("cursor", "pointer")
+          .attr("fill", (d) => {
+            const fips = String(d.id).padStart(2, "0");
+            if (fips === selectedFips) return "#0d8f8a";
+            if (covered.has(fips)) return "#9adfd4";
+            return "#e9eef5";
+          })
+          .on("click", function (_, feature) {
+            const fips = String(feature.id).padStart(2, "0");
+            const stateCode = fipsToCode[fips];
+            if (!stateCode) return;
+            renderTerritoryDetails(stateCode);
+            renderStatePrograms(stateCode);
+            svg
+              .selectAll(".us-state")
+              .attr("fill", (d) => {
+                const currentFips = String(d.id).padStart(2, "0");
+                if (currentFips === fips) return "#0d8f8a";
+                if (covered.has(currentFips)) return "#9adfd4";
+                return "#e9eef5";
+              });
+          });
+
+        svg
+          .append("path")
+          .datum(topojson.mesh(us, us.objects.states, (a, b) => a !== b))
+          .attr("fill", "none")
+          .attr("stroke", "#ffffff")
+          .attr("stroke-width", 0.8)
+          .attr("d", path);
+      }
+
+      renderTerritoryDetails(selectedState);
+      renderStatePrograms(selectedState);
+      renderMap();
     </script>
-    {% endif %}
   </body>
 </html>

@@ -3,127 +3,388 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Origination OS - C&I Energy Storage</title>
+    <title>GoldenGrid Origination OS</title>
     <link rel="stylesheet" href="/static/style.css" />
   </head>
   <body>
-    <div class="page">
-      <header class="hero">
-        <div class="hero-content">
-          <p class="eyebrow">US C&I Energy Storage Origination</p>
-          <h1>Origination OS for storage developers, brokers, and owners.</h1>
-          <p class="lead">
-            Capture electricity bills, interval data, and utility territory in one place. Underwrite faster for
-            large commercial buildings and multi-state portfolios.
-          </p>
-          <div class="hero-actions">
-            <a class="button primary" href="#intake">Start an intake</a>
-            <a class="button ghost" href="#model">How we work</a>
-          </div>
+    <div class="page app-shell">
+      <aside class="app-sidebar reveal">
+        <div>
+          <p class="eyebrow">GoldenGrid Origination OS</p>
+          <h2 class="sidebar-title">Control Window</h2>
+          <p class="sidebar-subtitle">Choose a function on the left. The right panel stays in one window.</p>
         </div>
-        <div class="hero-card">
-          <div class="card-title">Why Origination OS</div>
-          <ul class="card-list">
-            <li>One-year to 18-month project cycles, tracked from intake to close</li>
-            <li>Utility-territory coverage for multi-state portfolios</li>
-            <li>Hourly curves + seasonal shaping for peak strategy</li>
-          </ul>
-        </div>
-      </header>
+        <nav class="sidebar-nav">
+          <button class="sidebar-link active" type="button" data-panel-target="overview">Overview</button>
+          <button class="sidebar-link" type="button" data-panel-target="workflow">Workflow</button>
+          <button class="sidebar-link" type="button" data-panel-target="workspace">Case Console</button>
+          <button class="sidebar-link" type="button" data-panel-target="ops">AI Operations</button>
+          <button class="sidebar-link" type="button" data-panel-target="intake">Origination Intake</button>
+        </nav>
+        <footer class="sidebar-footer">
+          <div>GoldenGrid · AI-native BTM infrastructure</div>
+          <div>origination@goldengrid.ai</div>
+        </footer>
+      </aside>
 
-      <section id="model" class="section">
-        <div class="section-title">Origination Model</div>
-        <div class="grid-2">
-          <div class="panel">
-            <h3>Passive Underwriting (Andy finds us)</h3>
-            <p>
-              Andy reaches out with a site or portfolio. We underwrite, package, and move to financing.
-              Monthly fee + close success fee. Long-term operating equity optional.
-            </p>
-            <ul class="panel-list">
-              <li>Subscription or filing support</li>
-              <li>Receivables ready from day one</li>
-              <li>Best for building owners and existing leads</li>
-            </ul>
+      <main class="app-main">
+      <section id="overview" class="section reveal app-panel active">
+        <header class="hero single">
+          <div>
+            <p class="eyebrow">System Overview</p>
+            <h1>AI origination and operations console for BTM storage</h1>
+            <p class="lead">Run utility-territory screening, incentive qualification, and dispatch modeling in a single workspace.</p>
+            <div class="hero-actions">
+              <button class="button primary" type="button" data-panel-target="workspace">Open Case Console</button>
+              <button class="button ghost" type="button" data-panel-target="ops">Open AI Operations</button>
+            </div>
           </div>
-          <div class="panel">
-            <h3>Active Sourcing (we go find projects)</h3>
-            <p>
-              We identify C&I projects, secure land where required, and represent the customer through origination.
-              Retainer + land search cost recovery.
-            </p>
-            <ul class="panel-list">
-              <li>Focus on large commercial buildings</li>
-              <li>Utility territory-by-territory rollout</li>
-              <li>Ideal for new market entry (e.g., Oklahoma Tribe partnerships)</li>
-            </ul>
+        </header>
+      </section>
+
+      <section id="workflow" class="section reveal app-panel workflow-panel">
+        <div class="section-head workflow-head">
+          <div>
+            <p class="eyebrow">Product Workflow</p>
+            <h2>Workflow Steps</h2>
           </div>
+          <div class="workflow-head-chips">
+            <span class="workflow-chip">5 modules</span>
+            <span class="workflow-chip">Batch-ready</span>
+            <span class="workflow-chip">Live queue</span>
+          </div>
+        </div>
+        <div class="workflow-layout">
+          <div class="workflow-step-list">
+            <button class="workflow-step active" type="button" data-step="intake">
+              <span class="workflow-step-id">01 · Intake</span>
+              <strong>Data capture</strong>
+              <em>Site intake and bill ingestion</em>
+            </button>
+            <button class="workflow-step" type="button" data-step="origination">
+              <span class="workflow-step-id">02 · Origination AI</span>
+              <strong>Feasibility + economics</strong>
+              <em>Sizing and tariff analysis</em>
+            </button>
+            <button class="workflow-step" type="button" data-step="territory">
+              <span class="workflow-step-id">03 · Territory + Programs</span>
+              <strong>Utility and incentive layer</strong>
+              <em>Territory and eligibility matching</em>
+            </button>
+            <button class="workflow-step" type="button" data-step="operations">
+              <span class="workflow-step-id">04 · Operations AI</span>
+              <strong>Dispatch and optimization</strong>
+              <em>Battery and revenue optimization</em>
+            </button>
+            <button class="workflow-step" type="button" data-step="batch">
+              <span class="workflow-step-id">05 · Batch Processing</span>
+              <strong>Portfolio run queue</strong>
+              <em>Parallel processing for many sites</em>
+            </button>
+          </div>
+          <article class="card workflow-detail">
+            <div class="kicker" id="workflowStepId">01 · Intake</div>
+            <h3 id="workflowStepTitle">Data capture</h3>
+            <ul class="list" id="workflowStepTasks"></ul>
+            <div id="workflowStepTags" class="workflow-tags"></div>
+            <div class="hero-actions">
+              <a id="workflowStepLink" class="button primary" href="#intake">Open Step</a>
+            </div>
+          </article>
+        </div>
+        <div class="workflow-extra-grid">
+          <article class="card workflow-batch">
+            <div class="kicker">Batch processing</div>
+            <h3>Portfolio queue</h3>
+            <p>Upload one portfolio CSV and process all sites through intake, screening, incentives, and output packaging.</p>
+            <div class="batch-controls">
+              <input id="batchFileName" type="text" value="No file selected" readonly />
+              <label class="button ghost" for="batchFile">Choose CSV</label>
+              <input id="batchFile" type="file" accept=".csv,text/csv" hidden />
+              <button id="batchQueueRun" class="button primary" type="button">Queue Batch Run</button>
+            </div>
+            <ul id="batchQueueList" class="list batch-list">
+              <li class="batch-empty">Queue is empty. Add a portfolio CSV to start.</li>
+            </ul>
+          </article>
+          <article class="card">
+            <div class="kicker">Batch output</div>
+            <h3>Run artifacts</h3>
+            <ul class="list">
+              <li>Per-site underwriting sheets</li>
+              <li>Qualified incentives by utility territory</li>
+              <li>Hourly/seasonal before-after load impact</li>
+              <li>Diligence task completion status</li>
+            </ul>
+          </article>
         </div>
       </section>
 
-      <section id="market" class="section accent">
-        <div class="section-title">Market Sizing</div>
-        <div class="grid-2">
-          <div class="panel light">
-            <h3>Short-Term (Bottom-Up)</h3>
-            <p>Build territory-specific lists by utility + building type and convert with underwriting.</p>
-            <div class="kpi">Target: 100 Andy customers</div>
-          </div>
-          <div class="panel light">
-            <h3>Long-Term (Top-Down)</h3>
-            <p>Estimate total US C&I building count, then segment by demand, kWh, and incentive coverage.</p>
-            <div class="kpi">C&I market sizing in progress</div>
-          </div>
+      <section id="ops" class="section reveal app-panel">
+        <div class="section-head">
+          <p class="eyebrow">AI Operations Tool</p>
+          <h2>Data center paired energy storage management</h2>
+          <p class="section-note">Reference scenario: 10 MW data center + 10 MW / 40 MWh storage. Adjust controls to run dynamic MW profiles.</p>
+        </div>
+
+        <div class="grid grid-2">
+          <article class="card">
+            <h3>Operating controls</h3>
+            <div class="ops-controls">
+              <label>
+                Data center IT load (MW): <strong id="opsItLoadValue">10</strong>
+                <input id="opsItLoad" type="range" min="4" max="24" step="0.5" value="10" />
+              </label>
+              <label>
+                PUE: <strong id="opsPueValue">1.32</strong>
+                <input id="opsPue" type="range" min="1.12" max="1.7" step="0.01" value="1.32" />
+              </label>
+              <label>
+                On-site renewable (MW): <strong id="opsRenewableValue">2</strong>
+                <input id="opsRenewable" type="range" min="0" max="16" step="0.5" value="2" />
+              </label>
+              <label>
+                Battery power (MW): <strong id="opsBatteryPowerValue">10</strong>
+                <input id="opsBatteryPower" type="range" min="2" max="16" step="0.5" value="10" />
+              </label>
+              <label>
+                Battery duration (h): <strong id="opsBatteryHoursValue">4</strong>
+                <input id="opsBatteryHours" type="range" min="2" max="8" step="1" value="4" />
+              </label>
+              <label>
+                Reserve SOC floor (%): <strong id="opsReserveValue">20</strong>
+                <input id="opsReserve" type="range" min="10" max="40" step="1" value="20" />
+              </label>
+              <label>
+                Demand charge ($/kW-mo): <strong id="opsDemandRateValue">28</strong>
+                <input id="opsDemandRate" type="range" min="10" max="60" step="1" value="28" />
+              </label>
+              <button id="opsRun" class="button primary" type="button">Run AI Dispatch</button>
+            </div>
+          </article>
+
+          <article class="card">
+            <h3>Operations KPIs</h3>
+            <div class="ops-kpi-grid">
+              <div class="metric-card">
+                <span>Monthly Cost (Before)</span>
+                <strong id="opsMonthlyBefore">$0</strong>
+              </div>
+              <div class="metric-card">
+                <span>Monthly Cost (After)</span>
+                <strong id="opsMonthlyAfter">$0</strong>
+              </div>
+              <div class="metric-card">
+                <span>Estimated Monthly Savings</span>
+                <strong id="opsMonthlySavings">$0</strong>
+              </div>
+              <div class="metric-card">
+                <span>Peak Reduction</span>
+                <strong id="opsPeakReduction">0 MW</strong>
+              </div>
+              <div class="metric-card">
+                <span>Daily Throughput</span>
+                <strong id="opsThroughput">0 MWh</strong>
+              </div>
+              <div class="metric-card">
+                <span>Battery Utilization</span>
+                <strong id="opsUtilization">0%</strong>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="chart-grid ops-chart-grid">
+          <article class="card">
+            <h3>10 MW facility concept model</h3>
+            <div class="ops-concept">
+              <div class="ops-building">
+                <svg viewBox="0 0 900 300" role="img" aria-label="Data center and battery one-line power architecture">
+                  <rect x="16" y="16" width="868" height="268" rx="12" fill="#f7fbff" stroke="#d8e3ef" />
+
+                  <rect x="38" y="110" width="125" height="95" rx="8" fill="#dde8f5" stroke="#9fb5cf" />
+                  <text class="node-title" x="100" y="104" text-anchor="middle">Utility Grid</text>
+                  <text class="small-label" x="100" y="226" text-anchor="middle">Interconnection</text>
+
+                  <rect x="192" y="120" width="88" height="75" rx="8" fill="#c7d8ee" stroke="#8fa8c5" />
+                  <text class="node-title" x="236" y="110" text-anchor="middle">Substation</text>
+                  <text class="small-label" x="236" y="216" text-anchor="middle">13.8kV / 480V</text>
+
+                  <rect x="314" y="48" width="358" height="188" rx="12" fill="#112a47" stroke="#21466f" />
+                  <text class="node-title light" x="493" y="38" text-anchor="middle">Data Center Campus</text>
+
+                  <rect x="338" y="92" width="144" height="124" rx="8" fill="#1a3a61" stroke="#3d5f89" />
+                  <text class="small-label light" x="410" y="114" text-anchor="middle">Critical IT</text>
+                  <rect x="354" y="126" width="24" height="74" rx="3" fill="#dbe7f5" />
+                  <rect x="388" y="126" width="24" height="74" rx="3" fill="#dbe7f5" />
+                  <rect x="422" y="126" width="24" height="74" rx="3" fill="#dbe7f5" />
+
+                  <rect x="502" y="92" width="148" height="124" rx="8" fill="#1a3a61" stroke="#3d5f89" />
+                  <text class="small-label light" x="576" y="114" text-anchor="middle">Cooling + Aux</text>
+                  <circle cx="555" cy="158" r="16" fill="#dbe7f5" />
+                  <circle cx="598" cy="158" r="16" fill="#dbe7f5" />
+
+                  <rect x="702" y="80" width="162" height="150" rx="12" fill="#0d8f8a" stroke="#0a6965" />
+                  <text class="node-title light" x="783" y="68" text-anchor="middle">BESS + PCS</text>
+                  <rect x="722" y="114" width="28" height="92" rx="4" fill="#dff7f4" />
+                  <rect x="760" y="114" width="28" height="92" rx="4" fill="#dff7f4" />
+                  <rect x="798" y="114" width="28" height="92" rx="4" fill="#dff7f4" />
+
+                  <rect x="334" y="24" width="124" height="20" rx="6" fill="#d6f3d6" stroke="#8bc78b" />
+                  <text class="small-label" x="396" y="18" text-anchor="middle">On-site Renewable</text>
+
+                  <path id="opsLineGrid" class="flow-line" d="M163 157 L192 157 L280 157 L314 157" />
+                  <path id="opsLineSolar" class="flow-line dynamic" d="M396 44 L396 78 L442 78" />
+                  <path id="opsLineBess" class="flow-line dynamic" d="M702 157 L672 157" />
+
+                  <text id="opsFlowGrid" class="flow-label" x="168" y="145">Grid import: 0.00 MW</text>
+                  <text id="opsFlowDc" class="flow-label" x="318" y="252">Facility load: 0.00 MW</text>
+                  <text id="opsFlowCritical" class="flow-label" x="338" y="232">IT load: 0.00 MW</text>
+                  <text id="opsFlowCooling" class="flow-label" x="502" y="232">Cooling + aux: 0.00 MW</text>
+                  <text id="opsFlowRenew" class="flow-label" x="468" y="40">Renewable peak: 0.00 MW</text>
+                  <text id="opsFlowBess" class="flow-label" x="702" y="246">BESS dispatch: 0.00 MW</text>
+                </svg>
+              </div>
+              <div class="ops-concept-stat">
+                <span>Facility gross load</span>
+                <strong id="opsConceptFacilityLoad">0 MW</strong>
+              </div>
+              <div class="ops-concept-stat">
+                <span>Battery system</span>
+                <strong id="opsConceptBattery">0 MW / 0 MWh</strong>
+              </div>
+              <div class="ops-meter">
+                <label>Data center load share</label>
+                <div class="ops-meter-track"><i id="opsDcBar"></i></div>
+              </div>
+              <div class="ops-meter">
+                <label>Battery power envelope</label>
+                <div class="ops-meter-track"><i id="opsBessBar"></i></div>
+              </div>
+            </div>
+          </article>
+          <article class="card">
+            <h3>Dynamic electricity profile (MW)</h3>
+            <div class="chart-wrap compact">
+              <canvas id="opsElectricityChart"></canvas>
+            </div>
+          </article>
+          <article class="card">
+            <h3>Battery dispatch and SOC</h3>
+            <div class="chart-wrap compact">
+              <canvas id="opsDispatchChart"></canvas>
+            </div>
+          </article>
         </div>
       </section>
 
-      <section id="value" class="section">
-        <div class="section-title">Storage Value Stack</div>
-        <p class="section-lead">Revenue and savings streams we model by market and utility.</p>
-        <div class="chip-grid">
-          {% for benefit in benefits %}
-          <span class="chip">{{ benefit }}</span>
+      <section id="workspace" class="section reveal app-panel">
+        <div class="section-head">
+          <p class="eyebrow">Screening Console</p>
+          <h2>Active case files</h2>
+          <p class="section-note">Select a case code to inspect the full underwriting output package.</p>
+        </div>
+
+        <div class="case-tabs">
+          {% for case in sample_cases %}
+          <button class="case-tab{% if loop.first %} active{% endif %}" type="button" data-case-index="{{ loop.index0 }}">
+            {{ case.code_name }}
+          </button>
           {% endfor %}
         </div>
-      </section>
 
-      <section id="pricing" class="section">
-        <div class="section-title">Commercial Terms</div>
-        <div class="grid-3">
-          <div class="panel">
-            <h3>Passive</h3>
-            <p>Monthly fee + single finance-close payment. Optional operating equity over time.</p>
+        <div class="card case-header">
+          <div class="case-info">
+            <div class="kicker">Case Code</div>
+            <h3 id="caseCode">-</h3>
+            <p id="caseName" class="meta">-</p>
+            <p id="caseLocation" class="meta">-</p>
+            <p id="caseUtility" class="meta">-</p>
           </div>
-          <div class="panel">
-            <h3>Active</h3>
-            <p>Retainer + land sourcing costs. We handle origination end-to-end.</p>
+          <div class="grid grid-4 case-metrics">
+            <article class="card metric">
+              <h3 id="sampleStatus">-</h3>
+              <p>Decision status</p>
+            </article>
+            <article class="card metric">
+              <h3 id="sampleKw">-</h3>
+              <p>Indicative power sizing</p>
+            </article>
+            <article class="card metric">
+              <h3 id="sampleMwh">-</h3>
+              <p>Indicative energy sizing (2h)</p>
+            </article>
+            <article class="card metric">
+              <h3 id="samplePeakHour">-</h3>
+              <p>Peak hour detected</p>
+            </article>
           </div>
-          <div class="panel">
-            <h3>Timeline</h3>
-            <p>Typical project cycle: 12-18 months from intake to financial close.</p>
+        </div>
+
+        <div class="card live-block">
+          <h3>Output package</h3>
+          <div class="live-grid">
+            <div>Go/No-Go recommendation</div>
+            <div>Hourly and seasonal load profile</div>
+            <div>Utility match and qualified incentives</div>
+            <div>Next-action diligence checklist</div>
           </div>
+        </div>
+
+        <div class="workspace-analytics">
+          <article class="card analytics-primary">
+            <h3>Hourly and seasonal load profile (before vs after battery)</h3>
+            <div class="chart-wrap compact">
+              <canvas id="sampleHourlyChart"></canvas>
+            </div>
+            <div class="chart-wrap compact">
+              <canvas id="sampleSeasonalChart"></canvas>
+            </div>
+          </article>
+          <div class="analytics-side">
+            <article class="card">
+              <h3>Qualified incentive programs</h3>
+              <div class="chart-wrap compact">
+                <canvas id="sampleIncentiveChart"></canvas>
+              </div>
+            </article>
+            <article class="card">
+              <h3>Next-action diligence checklist</h3>
+              <div class="chart-wrap compact">
+                <canvas id="sampleDiligenceChart"></canvas>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="chart-grid map-layout">
+          <article class="card">
+            <h3>US utility territory map</h3>
+            <p class="section-note">Click any state to load full incentive records for that state.</p>
+            <div class="map-wrap">
+              <svg id="usTerritoryMap" viewBox="0 0 960 600" role="img" aria-label="US utility territory map"></svg>
+            </div>
+            <div class="map-legend">
+              <span><i class="swatch active"></i>Selected state</span>
+              <span><i class="swatch covered"></i>Mapped utility territory</span>
+              <span><i class="swatch base"></i>Not mapped</span>
+            </div>
+          </article>
+          <article class="card">
+            <h3 id="territoryStateTitle">Territory detail</h3>
+            <ul id="territoryUtilityList" class="list"></ul>
+            <h3 class="subhead">State incentive records</h3>
+            <ul id="incentiveDetailList" class="list link-list"></ul>
+          </article>
         </div>
       </section>
 
-      <section id="customers" class="section">
-        <div class="section-title">Sample Customers</div>
-        <div class="grid-4">
-          {% for customer in sample_customers %}
-          <div class="panel">
-            <h3>{{ customer.name }}</h3>
-            <p>{{ customer.type }}</p>
-            <div class="meta">{{ customer.territory }}</div>
-            <div class="kpi">{{ customer.load }}</div>
-          </div>
-          {% endfor %}
+      <section id="intake" class="section reveal app-panel">
+        <div class="section-head">
+          <p class="eyebrow">Origination Intake</p>
+          <h2>Run underwriting with your own site data</h2>
+          <p class="section-note">Required: location + bill file. Optional fields improve precision.</p>
         </div>
-      </section>
-
-      <section id="intake" class="section">
-        <div class="section-title">C&I Intake</div>
-        <p class="section-lead">
-          Provide a location and upload the electricity bill. Everything else is optional.
-        </p>
         <form class="form" action="/submit" method="post" enctype="multipart/form-data">
           <div class="form-grid">
             <label class="full">
@@ -134,9 +395,8 @@
               Electricity bill (PDF, image, or CSV)
               <input name="bill_file" type="file" accept="application/pdf,image/*,text/csv" required />
             </label>
-            <div class="form-note full">Optional details (improves underwriting speed)</div>
             <label>
-              Utility territory (optional)
+              Utility territory
               <input name="utility_territory" type="text" list="utility-list" />
               <datalist id="utility-list">
                 {% for name in utility_names %}
@@ -145,35 +405,756 @@
               </datalist>
             </label>
             <label>
-              Company name (optional)
+              Company name
               <input name="company_name" type="text" />
             </label>
             <label>
-              Contact name (optional)
+              Contact name
               <input name="contact_name" type="text" />
             </label>
             <label>
-              Email (optional)
+              Email
               <input name="email" type="email" />
             </label>
             <label>
-              Phone (optional)
+              Phone
               <input name="phone" type="tel" />
             </label>
             <label class="full">
-              Interval data CSV (optional)
+              Interval CSV (optional)
               <input name="interval_file" type="file" accept="text/csv" />
-              <span class="hint">CSV needs a timestamp and kWh or kW column. Example headers: timestamp,kWh</span>
+              <span class="hint">CSV must include timestamp and kWh or kW columns (example: timestamp,kWh).</span>
             </label>
           </div>
-          <button class="button primary" type="submit">Submit for underwriting</button>
+          <button class="button primary" type="submit">Run Underwriting</button>
         </form>
       </section>
 
-      <footer class="footer">
-        <div>Origination OS - US C&I Energy Storage</div>
-        <div>Contact: origination@andy.energy</div>
-      </footer>
+      </main>
     </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+    <script src="https://cdn.jsdelivr.net/npm/topojson-client@3"></script>
+    <script>
+      const sampleCases = {{ sample_cases | tojson }};
+      const utilityMapData = {{ utility_map_data | tojson }};
+      const stateProgramMap = {{ state_program_map | tojson }};
+      const tabs = document.querySelectorAll(".case-tab");
+      const workflowButtons = document.querySelectorAll(".workflow-step");
+      const panelButtons = document.querySelectorAll("[data-panel-target]");
+      const appPanels = document.querySelectorAll(".app-panel");
+      const charts = {};
+      let activeCaseIndex = 0;
+      let workspaceBootstrapped = false;
+      let batchRunCounter = 1001;
+
+      const codeToFips = {
+        AL: "01", AK: "02", AZ: "04", AR: "05", CA: "06", CO: "08", CT: "09", DE: "10", DC: "11",
+        FL: "12", GA: "13", HI: "15", ID: "16", IL: "17", IN: "18", IA: "19", KS: "20", KY: "21",
+        LA: "22", ME: "23", MD: "24", MA: "25", MI: "26", MN: "27", MS: "28", MO: "29", MT: "30",
+        NE: "31", NV: "32", NH: "33", NJ: "34", NM: "35", NY: "36", NC: "37", ND: "38", OH: "39",
+        OK: "40", OR: "41", PA: "42", RI: "44", SC: "45", SD: "46", TN: "47", TX: "48", UT: "49",
+        VT: "50", VA: "51", WA: "53", WV: "54", WI: "55", WY: "56",
+      };
+      const fipsToCode = Object.fromEntries(Object.entries(codeToFips).map(([code, fips]) => [fips, code]));
+
+      let mapReady = false;
+      let mapPaths = null;
+
+      const workflowConfig = {
+        intake: {
+          id: "01 · Intake",
+          title: "Data capture",
+          tasks: [
+            "Location and utility territory",
+            "Bill file ingestion",
+            "Optional interval CSV upload",
+          ],
+          tags: ["single site", "required inputs", "fast validation"],
+          link: "#intake",
+          action: "Open Intake",
+        },
+        origination: {
+          id: "02 · Origination AI",
+          title: "Feasibility + economics",
+          tasks: [
+            "Go/No-Go decision logic",
+            "Demand charge and tariff analysis",
+            "Indicative system sizing",
+          ],
+          tags: ["tariff engine", "sizing", "economics"],
+          link: "#workspace",
+          action: "Open Case Console",
+        },
+        territory: {
+          id: "03 · Territory + Programs",
+          title: "Utility and incentive layer",
+          tasks: [
+            "Utility territory matching",
+            "Program qualification checks",
+            "Revenue-stack signal detection",
+          ],
+          tags: ["utility map", "state programs", "incentive match"],
+          link: "#workspace",
+          action: "Open Territory Map",
+        },
+        operations: {
+          id: "04 · Operations AI",
+          title: "Dispatch and optimization",
+          tasks: [
+            "Realtime settlement",
+            "Market arbitrage automation",
+            "Battery health monitoring",
+          ],
+          tags: ["dispatch", "SOC logic", "KPI output"],
+          link: "#ops",
+          action: "Open AI Operations",
+        },
+        batch: {
+          id: "05 · Batch Processing",
+          title: "Portfolio run queue",
+          tasks: [
+            "Upload one multi-site CSV",
+            "Queue asynchronous site processing",
+            "Generate package and run logs by site",
+          ],
+          tags: ["portfolio mode", "parallel jobs", "run tracking"],
+          link: "#workflow",
+          action: "Open Batch Queue",
+        },
+      };
+
+      const opsInputs = {
+        itLoad: document.getElementById("opsItLoad"),
+        pue: document.getElementById("opsPue"),
+        renewable: document.getElementById("opsRenewable"),
+        batteryPower: document.getElementById("opsBatteryPower"),
+        batteryHours: document.getElementById("opsBatteryHours"),
+        reserve: document.getElementById("opsReserve"),
+        demandRate: document.getElementById("opsDemandRate"),
+      };
+
+      const opsLabels = {
+        itLoad: document.getElementById("opsItLoadValue"),
+        pue: document.getElementById("opsPueValue"),
+        renewable: document.getElementById("opsRenewableValue"),
+        batteryPower: document.getElementById("opsBatteryPowerValue"),
+        batteryHours: document.getElementById("opsBatteryHoursValue"),
+        reserve: document.getElementById("opsReserveValue"),
+        demandRate: document.getElementById("opsDemandRateValue"),
+      };
+
+      function formatCurrency(value) {
+        return `$${Math.round(value).toLocaleString()}`;
+      }
+
+      function updateOpsLabels() {
+        opsLabels.itLoad.textContent = opsInputs.itLoad.value;
+        opsLabels.pue.textContent = Number(opsInputs.pue.value).toFixed(2);
+        opsLabels.renewable.textContent = opsInputs.renewable.value;
+        opsLabels.batteryPower.textContent = opsInputs.batteryPower.value;
+        opsLabels.batteryHours.textContent = opsInputs.batteryHours.value;
+        opsLabels.reserve.textContent = opsInputs.reserve.value;
+        opsLabels.demandRate.textContent = opsInputs.demandRate.value;
+      }
+
+      function setActivePanel(panelId) {
+        let targetExists = false;
+        appPanels.forEach((panel) => {
+          const active = panel.id === panelId;
+          panel.classList.toggle("active", active);
+          targetExists = targetExists || active;
+        });
+        if (!targetExists) return;
+
+        document.querySelectorAll(".sidebar-link").forEach((button) => {
+          button.classList.toggle("active", button.dataset.panelTarget === panelId);
+        });
+
+        if (panelId === "workspace") {
+          if (!workspaceBootstrapped && sampleCases.length) {
+            renderSample(activeCaseIndex);
+            workspaceBootstrapped = true;
+          }
+          Object.values(charts).forEach((chart) => chart.resize());
+        }
+
+        if (panelId === "ops") {
+          runOpsDispatch();
+          Object.values(charts).forEach((chart) => chart.resize());
+        }
+      }
+
+      function renderWorkflowStep(stepKey) {
+        const step = workflowConfig[stepKey];
+        if (!step) return;
+        document.getElementById("workflowStepId").textContent = step.id;
+        document.getElementById("workflowStepTitle").textContent = step.title;
+        document.getElementById("workflowStepTasks").innerHTML = step.tasks.map((task) => `<li>${task}</li>`).join("");
+        document.getElementById("workflowStepTags").innerHTML = (step.tags || []).map((tag) => `<span>${tag}</span>`).join("");
+        const link = document.getElementById("workflowStepLink");
+        link.textContent = step.action;
+        link.href = step.link;
+
+        workflowButtons.forEach((button) => {
+          button.classList.toggle("active", button.dataset.step === stepKey);
+        });
+      }
+
+      function runOpsDispatch() {
+        const itLoadMw = Number(opsInputs.itLoad.value);
+        const pue = Number(opsInputs.pue.value);
+        const renewableMw = Number(opsInputs.renewable.value);
+        const batteryPowerMw = Number(opsInputs.batteryPower.value);
+        const batteryHours = Number(opsInputs.batteryHours.value);
+        const reserveSoc = Number(opsInputs.reserve.value) / 100;
+        const demandRate = Number(opsInputs.demandRate.value);
+
+        const hourlyShape = [0.82, 0.8, 0.79, 0.79, 0.8, 0.84, 0.9, 0.96, 1.02, 1.07, 1.11, 1.14, 1.16, 1.15, 1.14, 1.16, 1.2, 1.23, 1.25, 1.2, 1.13, 1.02, 0.93, 0.86];
+        const renewableShape = [0, 0, 0, 0, 0, 0.04, 0.12, 0.32, 0.56, 0.78, 0.92, 1, 1, 0.94, 0.82, 0.62, 0.38, 0.16, 0.05, 0, 0, 0, 0, 0];
+        const price = [66, 63, 61, 60, 62, 68, 75, 82, 94, 105, 113, 121, 126, 132, 138, 156, 188, 215, 228, 219, 186, 149, 112, 82];
+        const labels = Array.from({ length: 24 }, (_, h) => String(h).padStart(2, "0"));
+
+        const facilityBaseMw = itLoadMw * pue;
+        const facilityLoad = hourlyShape.map((factor) => Number((facilityBaseMw * factor).toFixed(2)));
+        const renewableProfile = renewableShape.map((shape) => Number((renewableMw * shape).toFixed(2)));
+        const preBattery = facilityLoad.map((load, h) => {
+          const renewable = renewableProfile[h];
+          return Math.max(load - renewable, 0);
+        });
+
+        const batteryMwh = batteryPowerMw * batteryHours;
+        const socMin = batteryMwh * reserveSoc;
+        const socMax = batteryMwh;
+        let soc = batteryMwh * 0.5;
+        const chargeEff = 0.96;
+        const dischargeEff = 0.96;
+        const afterBattery = [];
+        const dispatch = [];
+        let throughput = 0;
+
+        const lowPrice = [...price].sort((a, b) => a - b)[6];
+        const highPrice = [...price].sort((a, b) => a - b)[17];
+        const targetPeakMw = Math.max(...preBattery) * 0.83;
+
+        for (let h = 0; h < 24; h += 1) {
+          const base = preBattery[h];
+          let chargeMw = 0;
+          let dischargeMw = 0;
+
+          const maxDischargeByEnergy = Math.max((soc - socMin) * dischargeEff, 0);
+          const maxChargeByHeadroom = Math.max((socMax - soc) / chargeEff, 0);
+
+          if ((price[h] >= highPrice || base > targetPeakMw) && maxDischargeByEnergy > 0) {
+            const needForPeak = Math.max(base - targetPeakMw, 0);
+            const dispatchTarget = Math.max(needForPeak, batteryPowerMw * 0.45);
+            dischargeMw = Math.min(batteryPowerMw, dispatchTarget, maxDischargeByEnergy);
+            soc -= dischargeMw / dischargeEff;
+          } else if (price[h] <= lowPrice && maxChargeByHeadroom > 0) {
+            chargeMw = Math.min(batteryPowerMw * 0.8, maxChargeByHeadroom);
+            soc += chargeMw * chargeEff;
+          }
+
+          const net = Math.max(base - dischargeMw + chargeMw, 0);
+          afterBattery.push(Number(net.toFixed(2)));
+          dispatch.push(Number((dischargeMw - chargeMw).toFixed(2)));
+          throughput += dischargeMw;
+        }
+
+        const dailyEnergyBefore = preBattery.reduce((sum, value) => sum + value, 0);
+        const dailyEnergyAfter = afterBattery.reduce((sum, value) => sum + value, 0);
+        const dailyEnergyCostBefore = preBattery.reduce((sum, value, h) => sum + value * price[h], 0);
+        const dailyEnergyCostAfter = afterBattery.reduce((sum, value, h) => sum + value * price[h], 0);
+        const monthlyEnergyCostBefore = dailyEnergyCostBefore * 30;
+        const monthlyEnergyCostAfter = dailyEnergyCostAfter * 30;
+        const monthlyDemandCostBefore = Math.max(...preBattery) * 1000 * demandRate;
+        const monthlyDemandCostAfter = Math.max(...afterBattery) * 1000 * demandRate;
+
+        const monthlyBefore = monthlyEnergyCostBefore + monthlyDemandCostBefore;
+        const monthlyAfter = monthlyEnergyCostAfter + monthlyDemandCostAfter;
+        const monthlySavings = monthlyBefore - monthlyAfter;
+        const peakReduction = Math.max(...preBattery) - Math.max(...afterBattery);
+        const utilization = batteryMwh > 0 ? Math.min((throughput / batteryMwh) * 100, 100) : 0;
+
+        document.getElementById("opsMonthlyBefore").textContent = formatCurrency(monthlyBefore);
+        document.getElementById("opsMonthlyAfter").textContent = formatCurrency(monthlyAfter);
+        document.getElementById("opsMonthlySavings").textContent = formatCurrency(monthlySavings);
+        document.getElementById("opsPeakReduction").textContent = `${peakReduction.toFixed(2)} MW`;
+        document.getElementById("opsThroughput").textContent = `${throughput.toFixed(1)} MWh`;
+        document.getElementById("opsUtilization").textContent = `${utilization.toFixed(0)}%`;
+        document.getElementById("opsConceptFacilityLoad").textContent = `${facilityBaseMw.toFixed(2)} MW`;
+        document.getElementById("opsConceptBattery").textContent = `${batteryPowerMw.toFixed(1)} MW / ${batteryMwh.toFixed(1)} MWh`;
+
+        const avgGridAfter = dailyEnergyAfter / 24;
+        const criticalMw = itLoadMw;
+        const coolingMw = Math.max(facilityBaseMw - criticalMw, 0);
+        const renewablePeakMw = Math.max(...renewableProfile);
+        const dischargePeakMw = Math.max(...dispatch, 0);
+        const chargePeakMw = Math.abs(Math.min(...dispatch, 0));
+        const bessDirection = dischargePeakMw >= chargePeakMw ? "discharge" : "charge";
+        const bessFlowMw = Math.max(dischargePeakMw, chargePeakMw);
+
+        document.getElementById("opsFlowGrid").textContent = `Grid import: ${avgGridAfter.toFixed(2)} MW`;
+        document.getElementById("opsFlowDc").textContent = `Facility load: ${facilityBaseMw.toFixed(2)} MW`;
+        document.getElementById("opsFlowCritical").textContent = `IT load: ${criticalMw.toFixed(2)} MW`;
+        document.getElementById("opsFlowCooling").textContent = `Cooling + aux: ${coolingMw.toFixed(2)} MW`;
+        document.getElementById("opsFlowRenew").textContent = `Renewable peak: ${renewablePeakMw.toFixed(2)} MW`;
+        document.getElementById("opsFlowBess").textContent = `BESS ${bessDirection}: ${bessFlowMw.toFixed(2)} MW`;
+
+        const gridLineWidth = 2 + Math.min(avgGridAfter / 4, 6);
+        const solarLineWidth = 2 + Math.min(renewablePeakMw / 2.5, 5);
+        const bessLineWidth = 2 + Math.min(bessFlowMw / 2.5, 5);
+        document.getElementById("opsLineGrid").setAttribute("stroke-width", gridLineWidth.toFixed(1));
+        document.getElementById("opsLineSolar").setAttribute("stroke-width", solarLineWidth.toFixed(1));
+        document.getElementById("opsLineBess").setAttribute("stroke-width", bessLineWidth.toFixed(1));
+
+        const dcPct = Math.min((facilityBaseMw / 18) * 100, 100);
+        const bessPct = Math.min((batteryPowerMw / 14) * 100, 100);
+        document.getElementById("opsDcBar").style.width = `${dcPct.toFixed(0)}%`;
+        document.getElementById("opsBessBar").style.width = `${bessPct.toFixed(0)}%`;
+
+        drawOrUpdateChart("opsElectricity", document.getElementById("opsElectricityChart"), {
+          type: "line",
+          data: {
+            labels,
+            datasets: [
+              {
+                label: "Facility gross load (MW)",
+                data: facilityLoad,
+                borderColor: "#1f3d73",
+                borderWidth: 2,
+                tension: 0.24,
+              },
+              {
+                label: "On-site renewable (MW)",
+                data: renewableProfile,
+                borderColor: "#16a34a",
+                borderWidth: 2,
+                tension: 0.24,
+              },
+              {
+                label: "Grid import before battery (MW)",
+                data: preBattery.map((v) => Number(v.toFixed(2))),
+                borderColor: "#0b1320",
+                borderDash: [7, 5],
+                borderWidth: 2,
+                tension: 0.24,
+              },
+              {
+                label: "Grid import after battery (MW)",
+                data: afterBattery,
+                borderColor: "#0d8f8a",
+                borderWidth: 3,
+                tension: 0.24,
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            plugins: { legend: { position: "bottom" } },
+            scales: {
+              y: {
+                title: { display: true, text: "Power (MW)" },
+              },
+            },
+          },
+        });
+
+        const socSeries = [];
+        let runningSoc = batteryMwh * 0.5;
+        for (let h = 0; h < dispatch.length; h += 1) {
+          if (dispatch[h] >= 0) {
+            runningSoc -= dispatch[h] / dischargeEff;
+          } else {
+            runningSoc += Math.abs(dispatch[h]) * chargeEff;
+          }
+          runningSoc = Math.min(Math.max(runningSoc, socMin), socMax);
+          socSeries.push(Number((batteryMwh > 0 ? (runningSoc / batteryMwh) * 100 : 0).toFixed(1)));
+        }
+
+        drawOrUpdateChart("opsDispatch", document.getElementById("opsDispatchChart"), {
+          type: "bar",
+          data: {
+            labels,
+            datasets: [
+              {
+                type: "bar",
+                label: "Dispatch (MW, + discharge / - charge)",
+                data: dispatch,
+                backgroundColor: dispatch.map((v) => (v >= 0 ? "rgba(13, 143, 138, 0.75)" : "rgba(11, 19, 32, 0.55)")),
+                borderRadius: 4,
+                yAxisID: "yDispatch",
+              },
+              {
+                type: "line",
+                label: "SOC (%)",
+                data: socSeries,
+                borderColor: "#8b5cf6",
+                borderWidth: 2,
+                tension: 0.22,
+                yAxisID: "ySoc",
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            plugins: { legend: { position: "bottom" } },
+            scales: {
+              yDispatch: {
+                position: "left",
+                title: { display: true, text: "Dispatch (MW)" },
+              },
+              ySoc: {
+                position: "right",
+                min: 0,
+                max: 100,
+                grid: { drawOnChartArea: false },
+                title: { display: true, text: "SOC (%)" },
+              },
+            },
+          },
+        });
+      }
+
+      function setActiveTab(index) {
+        tabs.forEach((button, idx) => button.classList.toggle("active", idx === index));
+      }
+
+      function drawOrUpdateChart(key, ctx, config) {
+        if (!ctx) return;
+        if (charts[key]) {
+          charts[key].data = config.data;
+          charts[key].options = config.options;
+          charts[key].update();
+          return;
+        }
+        charts[key] = new Chart(ctx, config);
+      }
+
+      function renderTerritoryDetails(stateCode) {
+        const state = utilityMapData[stateCode];
+        const title = document.getElementById("territoryStateTitle");
+        const list = document.getElementById("territoryUtilityList");
+        if (!state) {
+          title.textContent = "Territory detail";
+          list.innerHTML = "<li>No mapped utility territory in this state.</li>";
+          return;
+        }
+        title.textContent = `${state.state_name} utility territory`;
+        list.innerHTML = state.utilities
+          .map((utility) => `<li><strong>${utility.name}</strong> · ${utility.market} · ${utility.territory}</li>`)
+          .join("");
+      }
+
+      function renderStatePrograms(stateCode) {
+        const list = document.getElementById("incentiveDetailList");
+        const statePrograms = stateProgramMap[stateCode];
+        if (!statePrograms || !statePrograms.programs || !statePrograms.programs.length) {
+          list.innerHTML = "<li>No mapped incentive records for this state.</li>";
+          return;
+        }
+        list.innerHTML = statePrograms.programs
+          .map((program) => {
+            const meta = [program.source, program.market];
+            if (program.utility) meta.push(program.utility);
+            if (program.url) {
+              return `<li><a href="${program.url}" target="_blank" rel="noopener">${program.name}</a> <span>${meta.join(" · ")}</span></li>`;
+            }
+            return `<li>${program.name} <span>${meta.join(" · ")}</span></li>`;
+          })
+          .join("");
+      }
+
+      async function ensureMap() {
+        if (mapReady) return;
+        const svg = d3.select("#usTerritoryMap");
+        const width = 960;
+        const height = 600;
+
+        const us = await d3.json("https://cdn.jsdelivr.net/npm/us-atlas@3/states-10m.json");
+        const states = topojson.feature(us, us.objects.states);
+        const projection = d3.geoAlbersUsa().fitSize([width, height], states);
+        const path = d3.geoPath(projection);
+
+        mapPaths = svg
+          .append("g")
+          .selectAll("path")
+          .data(states.features)
+          .join("path")
+          .attr("class", "us-state")
+          .attr("d", path)
+          .attr("stroke", "#ffffff")
+          .attr("stroke-width", 1.1)
+          .style("cursor", "pointer")
+          .on("click", (_, feature) => {
+            const fips = String(feature.id).padStart(2, "0");
+            const stateCode = fipsToCode[fips];
+            if (!stateCode) return;
+            renderTerritoryDetails(stateCode);
+            renderStatePrograms(stateCode);
+            updateMap(stateCode);
+          });
+
+        svg
+          .append("path")
+          .datum(topojson.mesh(us, us.objects.states, (a, b) => a !== b))
+          .attr("fill", "none")
+          .attr("stroke", "#ffffff")
+          .attr("stroke-width", 0.8)
+          .attr("d", path);
+
+        mapReady = true;
+      }
+
+      function updateMap(selectedStateCode) {
+        if (!mapReady || !mapPaths) return;
+        const selectedFips = codeToFips[selectedStateCode];
+        const covered = new Set(
+          Object.keys(utilityMapData)
+            .map((code) => codeToFips[code])
+            .filter(Boolean)
+        );
+
+        mapPaths.attr("fill", (d) => {
+          const fips = String(d.id).padStart(2, "0");
+          if (fips === selectedFips) return "#0d8f8a";
+          if (covered.has(fips)) return "#9adfd4";
+          return "#e9eef5";
+        });
+      }
+
+      function renderSample(index) {
+        const item = sampleCases[index];
+        if (!item) return;
+        activeCaseIndex = index;
+
+        document.getElementById("caseCode").textContent = item.code_name;
+        document.getElementById("caseName").textContent = item.site_name;
+        document.getElementById("caseLocation").textContent = item.location;
+        document.getElementById("caseUtility").textContent = item.utility;
+
+        document.getElementById("sampleStatus").textContent = item.status;
+        document.getElementById("sampleKw").textContent = `${item.suggested_kw} kW`;
+        document.getElementById("sampleMwh").textContent = `${item.suggested_mwh} MWh`;
+        document.getElementById("samplePeakHour").textContent = `${String(item.peak_hour).padStart(2, "0")}:00`;
+
+        drawOrUpdateChart("hourlyBeforeAfter", document.getElementById("sampleHourlyChart"), {
+          type: "line",
+          data: {
+            labels: item.battery_impact.hourly.labels,
+            datasets: [
+              {
+                label: "Before battery",
+                data: item.battery_impact.hourly.before,
+                borderColor: "#0b1320",
+                borderDash: [7, 5],
+                borderWidth: 3,
+                tension: 0.3,
+              },
+              {
+                label: "After battery",
+                data: item.battery_impact.hourly.after,
+                borderColor: "#0d8f8a",
+                backgroundColor: "rgba(13, 143, 138, 0.12)",
+                borderWidth: 3,
+                tension: 0.3,
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            plugins: { legend: { position: "bottom" } },
+            scales: {
+              y: {
+                title: { display: true, text: `Average ${item.battery_impact.hourly.unit}` },
+              },
+            },
+          },
+        });
+
+        drawOrUpdateChart("seasonalBeforeAfter", document.getElementById("sampleSeasonalChart"), {
+          type: "bar",
+          data: {
+            labels: item.battery_impact.seasonal.labels,
+            datasets: [
+              {
+                label: "Before battery peak",
+                data: item.battery_impact.seasonal.before_peaks,
+                backgroundColor: "rgba(11, 19, 32, 0.35)",
+                borderColor: "#0b1320",
+                borderWidth: 1,
+                borderRadius: 6,
+              },
+              {
+                label: "After battery peak",
+                data: item.battery_impact.seasonal.after_peaks,
+                backgroundColor: "rgba(13, 143, 138, 0.55)",
+                borderColor: "#0d8f8a",
+                borderWidth: 1,
+                borderRadius: 6,
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            plugins: { legend: { position: "bottom" } },
+            scales: {
+              y: {
+                title: { display: true, text: `Peak ${item.battery_impact.seasonal.unit}` },
+              },
+            },
+          },
+        });
+
+        drawOrUpdateChart("incentives", document.getElementById("sampleIncentiveChart"), {
+          type: "bar",
+          data: {
+            labels: item.incentive_profile.labels,
+            datasets: [
+              {
+                label: "Program fit score",
+                data: item.incentive_profile.scores,
+                backgroundColor: ["#0d8f8a", "#2dd4bf", "#f59e0b", "#8b5cf6"],
+                borderRadius: 6,
+              },
+            ],
+          },
+          options: {
+            indexAxis: "y",
+            responsive: true,
+            plugins: { legend: { display: false } },
+            scales: {
+              x: { min: 0, max: 100 },
+            },
+          },
+        });
+
+        drawOrUpdateChart("diligence", document.getElementById("sampleDiligenceChart"), {
+          type: "bar",
+          data: {
+            labels: item.diligence_profile.labels,
+            datasets: [
+              {
+                label: "Completion %",
+                data: item.diligence_profile.progress,
+                backgroundColor: "#0d8f8a",
+                borderRadius: 6,
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            plugins: { legend: { display: false } },
+            scales: {
+              y: { min: 0, max: 100 },
+            },
+          },
+        });
+
+        renderTerritoryDetails(item.state_code);
+        renderStatePrograms(item.state_code);
+        updateMap(item.state_code);
+        setActiveTab(index);
+      }
+
+      tabs.forEach((button) => {
+        button.addEventListener("click", () => {
+          renderSample(Number(button.dataset.caseIndex));
+        });
+      });
+
+      const batchFileInput = document.getElementById("batchFile");
+      const batchFileName = document.getElementById("batchFileName");
+      const batchQueueRun = document.getElementById("batchQueueRun");
+      const batchQueueList = document.getElementById("batchQueueList");
+
+      batchFileInput.addEventListener("change", () => {
+        const file = batchFileInput.files?.[0];
+        batchFileName.value = file ? file.name : "No file selected";
+      });
+
+      batchQueueRun.addEventListener("click", () => {
+        const file = batchFileInput.files?.[0];
+        if (!file) {
+          batchFileName.value = "Please select a CSV first";
+          return;
+        }
+
+        const runId = `BATCH-${batchRunCounter++}`;
+        const now = new Date();
+        const startedAt = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+
+        if (batchQueueList.querySelector(".batch-empty")) {
+          batchQueueList.innerHTML = "";
+        }
+
+        const li = document.createElement("li");
+        li.innerHTML = `
+          <strong>${runId}</strong>
+          <span class="batch-meta">${file.name}</span>
+          <span class="batch-meta">Queued ${startedAt}</span>
+          <span class="batch-status queued">Queued</span>
+        `;
+        batchQueueList.prepend(li);
+
+        setTimeout(() => {
+          const status = li.querySelector(".batch-status");
+          if (!status) return;
+          status.textContent = "Running";
+          status.className = "batch-status running";
+        }, 900);
+
+        setTimeout(() => {
+          const status = li.querySelector(".batch-status");
+          if (!status) return;
+          const sites = Math.max(6, Math.min(48, Math.round(file.size / 4200)));
+          status.textContent = `Completed · ${sites} sites`;
+          status.className = "batch-status completed";
+        }, 2800);
+      });
+
+      panelButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          setActivePanel(button.dataset.panelTarget);
+        });
+      });
+
+      document.querySelectorAll("a[href^='#']").forEach((link) => {
+        link.addEventListener("click", (event) => {
+          const target = (link.getAttribute("href") || "").slice(1);
+          if (!target) return;
+          const panel = document.getElementById(target);
+          if (panel && panel.classList.contains("app-panel")) {
+            event.preventDefault();
+            setActivePanel(target);
+          }
+        });
+      });
+
+      workflowButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          renderWorkflowStep(button.dataset.step);
+        });
+      });
+
+      Object.values(opsInputs).forEach((input) => {
+        input.addEventListener("input", () => {
+          updateOpsLabels();
+          runOpsDispatch();
+        });
+      });
+
+      document.getElementById("opsRun").addEventListener("click", runOpsDispatch);
+
+      (async () => {
+        await ensureMap();
+        renderWorkflowStep("intake");
+        updateOpsLabels();
+        const initialPanel = (window.location.hash || "#overview").slice(1);
+        const initialExists = document.getElementById(initialPanel)?.classList.contains("app-panel");
+        setActivePanel(initialExists ? initialPanel : "overview");
+      })();
+    </script>
   </body>
 </html>
